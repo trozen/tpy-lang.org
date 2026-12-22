@@ -2,7 +2,16 @@
 # pyproject.toml on first run -- no manual setup.
 
 .DEFAULT_GOAL := help
-.PHONY: help serve site docs test check examples og
+.PHONY: help serve site docs test check compiler examples og
+
+# TPY=/path/to/tpy-lang tries another compiler checkout without moving the pin.
+# The test harness reads $TPY_DIR, so both passes of `check` follow that too:
+# otherwise one run could verify the docs and the examples with different
+# compilers.
+ifneq ($(TPY),)
+export TPY_DIR := $(abspath $(TPY))
+endif
+COMPILER := $(or $(TPY_DIR),vendor/tpy)
 
 help:  ## list available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  make %-10s %s\n", $$1, $$2}'
@@ -19,20 +28,23 @@ site:  ## preview the whole site, landing page + docs (http://127.0.0.1:8000/)
 docs:   ## rebuild the committed docs/docs/ output from docs-site/src
 	uv run mkdocs build -f docs-site/mkdocs.yml
 
-test:   ## verify every docs code snippet against the pinned compiler
+compiler:
+	@test -f "$(COMPILER)/pyproject.toml" || { echo "no TurboPython checkout at $(COMPILER)" >&2; exit 1; }
+
+test: compiler  ## verify every docs code snippet against the pinned compiler; TPY=/path/to/tpy-lang uses that checkout instead
 	uv run pytest
 
 # The pre-push gate: nothing the site shows should fail to compile. Both passes
-# run against the pinned vendor/tpy -- `--project` puts its `tpy` on PATH, which
+# run against the pinned vendor/tpy (or TPY=) -- `--project` puts its `tpy` on PATH, which
 # is all verify_examples.py wants.
 #
 # The landing-page examples are NOT checked against the published release
 # here, so this gate alone does not prove a `pip install tpy-lang` user can run
 # them whenever the pin runs ahead of PyPI. The announce gate in CLAUDE.md
 # covers that.
-check:  ## verify everything the site shows: docs snippets + landing examples
+check: compiler  ## verify everything the site shows: docs snippets + landing examples; takes TPY= too
 	uv run pytest
-	uv run --project vendor/tpy python verify_examples.py
+	uv run --project "$(COMPILER)" python verify_examples.py
 
 examples:  ## regenerate docs/examples.js from the tpy-examples submodule
 	python3 build_examples.py

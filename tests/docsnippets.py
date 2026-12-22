@@ -37,8 +37,8 @@ Directive tags (space-separated after `tpy:`):
                         later blocks.
     skip                do not verify (illustrative pseudo-code).
 
-The compiler is located, in order: $TPY_DIR, then the `vendor/tpy` submodule,
-then a sibling `../tpy-poc` checkout. See tests/README.md.
+The compiler is $TPY_DIR if set, else the `vendor/tpy` submodule. See
+tests/README.md.
 """
 from __future__ import annotations
 
@@ -168,13 +168,8 @@ def iter_all_snippets(src_dir: Path = SRC_DIR) -> list[Snippet]:
 def resolve_compiler_dir() -> Path | None:
     """Locate a TurboPython checkout to compile against, or None."""
     env = os.environ.get("TPY_DIR")
-    if env:
-        p = Path(env).expanduser().resolve()
-        return p if (p / "pyproject.toml").exists() else None
-    for cand in (REPO_ROOT / "vendor" / "tpy", REPO_ROOT.parent / "tpy-poc"):
-        if (cand / "pyproject.toml").exists():
-            return cand
-    return None
+    p = Path(env).expanduser().resolve() if env else REPO_ROOT / "vendor" / "tpy"
+    return p if (p / "pyproject.toml").exists() else None
 
 
 def _strip_redefined(preamble: str, body: str) -> str:

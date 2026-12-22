@@ -3,8 +3,7 @@
 Run with:  pytest    (from the repo root)
 
 Errors out if no compiler checkout is found (see tests/conftest.py) -- see
-tests/README.md for how to point it at the `vendor/tpy` submodule (or a
-sibling `../tpy-poc`).
+tests/README.md for how to point it at a compiler.
 """
 from __future__ import annotations
 

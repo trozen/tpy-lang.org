@@ -9,9 +9,9 @@ directive tags (`run`, `expect-error`, `fragment`, `skip`).
 
 The harness looks for a compiler checkout in this order:
 
-1. `$TPY_DIR` -- an explicit path to a TurboPython checkout.
+1. `$TPY_DIR` -- an explicit path to a TurboPython checkout; `make test TPY=...`
+   sets it.
 2. `vendor/tpy` -- the pinned submodule (recommended; reproducible).
-3. `../tpy-poc` -- a sibling working checkout (dev convenience).
 
 If none is found, the run errors out rather than skipping: every test here
 compiles something, so with no compiler the suite would report success having
@@ -43,7 +43,8 @@ by `docs-site/hooks/version.py`, so nothing is stamped by hand.
 ```bash
 make test                       # all snippets (uv bootstraps pytest itself)
 uv run pytest -k ownership      # one page
-TPY_DIR=/path/to/tpy uv run pytest
+make test TPY=/path/to/tpy-lang # another compiler, without moving the pin
+make check TPY=/path/to/tpy-lang
 ```
 
 Snippets compile fast by default (front-end only, `tpyc`). Blocks marked
