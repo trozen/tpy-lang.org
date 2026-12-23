@@ -162,10 +162,10 @@
       <div class="md-header__source">
         <div class="md-source">
           <div class="md-source__repository">
-            TurboPython 0.7.0
+            TurboPython 0.8.0
             
               <ul class="md-source__facts">
-                <li class="md-source__fact md-source__fact--version">v0.7.0</li>
+                <li class="md-source__fact md-source__fact--version">v0.8.0</li>
               </ul>
             
           </div>
@@ -885,9 +885,10 @@ the <code>Reading</code> class from the <a href="../types/">Types page</a>.</p>
 <p>Parameter types are mandatory; the compiler rejects an unannotated parameter.
 A missing return annotation means <code>-&gt; None</code>. Default values, keyword
 arguments, and annotated <code>*args</code> work as in Python, with one restriction: a
-default is a constant expression (a literal, <code>None</code>, a fixed-width constructor
-such as <code>int32(5)</code>, an enum member, or a <code>Final</code> module constant), and it is
-checked against the parameter's type:</p>
+default is a constant expression (a literal, <code>None</code>, an enum member, a <code>Final</code>
+module constant, arithmetic on these, or a value-type constructor such as
+<code>int32(5)</code> or <code>timedelta(days=2)</code>), and it is checked against the parameter's
+type:</p>
 <!-- tpy: run -->
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">int32</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
@@ -918,7 +919,7 @@ borrowing in full.)</p>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="n">r</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">r</span> <span class="o">=</span> <span class="n">Reading</span><span class="p">(</span><span class="s2">&quot;boiler-3&quot;</span><span class="p">,</span> <span class="p">[</span><span class="mf">20.5</span><span class="p">])</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">r</span> <span class="o">=</span> <span class="n">Reading</span><span class="p">(</span><span class="s2">"boiler-3"</span><span class="p">,</span> <span class="p">[</span><span class="mf">20.5</span><span class="p">])</span>
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">add_value</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mf">21.0</span><span class="p">)</span>
 <a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">values</span><span class="p">),</span> <span class="n">r</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>   <span class="c1"># 2 21.0</span>
 <a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
@@ -953,7 +954,7 @@ hands ownership of the object to the caller. (Value types are returned by copy,
 as always.)</p>
 <!-- tpy: prelude -->
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">first</span><span class="p">(</span><span class="n">items</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Reading</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Reading</span><span class="p">:</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">return</span> <span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>          <span class="c1"># a reference into the caller&#39;s list</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">return</span> <span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>          <span class="c1"># a reference into the caller's list</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
 <a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span><span class="n">sensor</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Own</span><span class="p">[</span><span class="n">Reading</span><span class="p">]:</span>
 <a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="k">return</span> <span class="n">Reading</span><span class="p">(</span><span class="n">sensor</span><span class="p">,</span> <span class="p">[</span><span class="mf">20.5</span><span class="p">,</span> <span class="mf">21.0</span><span class="p">])</span>   <span class="c1"># ownership moves to the caller</span>
@@ -973,7 +974,7 @@ hands the object over with no copy:</p>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
 <a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
 <a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="n">store</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Reading</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    <span class="n">r</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">&quot;boiler-3&quot;</span><span class="p">)</span>     <span class="c1"># r is used like any other Reading</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    <span class="n">r</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"boiler-3"</span><span class="p">)</span>     <span class="c1"># r is used like any other Reading</span>
 <a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">sensor</span><span class="p">)</span>          <span class="c1"># boiler-3</span>
 <a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>    <span class="n">archive</span><span class="p">(</span><span class="n">store</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span>        <span class="c1"># last use of r -- handed over, no copy</span>
 <a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>    <span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">store</span><span class="p">))</span>        <span class="c1"># 1</span>
@@ -994,11 +995,11 @@ before use:</p>
 <a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="k">return</span> <span class="kc">None</span>
 <a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
 <a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    <span class="n">items</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Reading</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">Reading</span><span class="p">(</span><span class="s2">&quot;a&quot;</span><span class="p">,</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">]),</span> <span class="n">Reading</span><span class="p">(</span><span class="s2">&quot;b&quot;</span><span class="p">,</span> <span class="p">[</span><span class="mf">2.0</span><span class="p">])]</span>
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    <span class="n">hit</span> <span class="o">=</span> <span class="n">find</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="s2">&quot;b&quot;</span><span class="p">)</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    <span class="n">items</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Reading</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">Reading</span><span class="p">(</span><span class="s2">"a"</span><span class="p">,</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">]),</span> <span class="n">Reading</span><span class="p">(</span><span class="s2">"b"</span><span class="p">,</span> <span class="p">[</span><span class="mf">2.0</span><span class="p">])]</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    <span class="n">hit</span> <span class="o">=</span> <span class="n">find</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">)</span>
 <a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    <span class="k">if</span> <span class="n">hit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
 <a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">hit</span><span class="o">.</span><span class="n">sensor</span><span class="p">)</span>            <span class="c1"># b</span>
-<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">find</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="s2">&quot;zz&quot;</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span> <span class="c1"># True</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">find</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="s2">"zz"</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span> <span class="c1"># True</span>
 <a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>
 <a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="n">main</span><span class="p">()</span>
 </code></pre></div>
@@ -1042,7 +1043,7 @@ storage; a plain <code>T</code> parameter and return cover everything else. The 
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      These docs describe <span class="tpy-version">TurboPython 0.7.0</span> (v0.7.0).
+      These docs describe <span class="tpy-version">TurboPython 0.8.0</span> (v0.8.0).
     </div>
   
   

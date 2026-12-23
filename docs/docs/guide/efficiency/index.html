@@ -162,10 +162,10 @@
       <div class="md-header__source">
         <div class="md-source">
           <div class="md-source__repository">
-            TurboPython 0.7.0
+            TurboPython 0.8.0
             
               <ul class="md-source__facts">
-                <li class="md-source__fact md-source__fact--version">v0.7.0</li>
+                <li class="md-source__fact md-source__fact--version">v0.8.0</li>
               </ul>
             
           </div>
@@ -978,8 +978,8 @@ every decision on this page.</p>
 hot path, the resolution order above applies before <code>copy()</code> silences the
 warning.</p>
 <h2 id="borrow-instead-of-copying">Borrow instead of copying<a class="headerlink" href="#borrow-instead-of-copying" title="Permanent link">&para;</a></h2>
-<p>Passing a reference type never copies: parameters borrow, and non-mutating
-parameters are passed read-only automatically (<a href="../functions/">Functions</a>). A
+<p>Passing a reference type never copies: parameters borrow
+(<a href="../functions/">Functions</a>). A
 <code>str</code> argument is passed as a view as well. Slices of <code>str</code> are views, not
 copies, and <code>StrView</code> makes the no-copy view part of a signature
 (<a href="../types/">Types</a>). A plain reference return gives the caller a borrowed
@@ -1004,7 +1004,7 @@ and <code>@hotpath</code> are planned.</p>
 <div class="admonition warning">
 <p class="admonition-title">Not available yet</p>
 <p><code>@noalloc</code> (a function must not allocate) and <code>@hotpath</code> (code that must
-stay on the fast path) are accepted but not enforced in 0.7.
+stay on the fast path) are accepted but not enforced in 0.8.
 <a href="../../compatibility/">Compatibility</a>
 tracks their status.</p>
 </div>
@@ -1028,8 +1028,8 @@ Code that would have compiled with a copy warning becomes an error:</p>
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
 <a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="n">main</span><span class="p">()</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>error: @nocopy type &#39;Frame&#39; is used after this point and cannot be moved
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>into &#39;object: Own[Frame]&#39;. Remove later uses or restructure the code.
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>error: @nocopy type 'Frame' is used after this point and cannot be moved
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>into 'object: Own[Frame]'. Remove later uses or restructure the code.
 </code></pre></div>
 <p>(The <code>object: Own[Frame]</code> named in the error is <code>append</code>'s own parameter.)
 The error names the fix, and the move forms compile unchanged:</p>
@@ -1043,8 +1043,9 @@ The error names the fix, and the move forms compile unchanged:</p>
 </code></pre></div>
 <h2 id="read-only-methods">Read-only methods<a class="headerlink" href="#read-only-methods" title="Permanent link">&para;</a></h2>
 <p>The <code>@readonly</code> decorator on a method promises the object is not mutated, and
-the compiler enforces the promise (<a href="../ownership/">Ownership</a> covers the
-parameter form, <code>readonly[T]</code>):</p>
+the compiler enforces the promise. The promise is also what lets the method be
+called on a <code>readonly[T]</code> value, the parameter form that
+<a href="../ownership/">Ownership</a> covers:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">readonly</span><span class="p">,</span> <span class="n">Own</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">class</span><span class="w"> </span><span class="nc">Reading</span><span class="p">:</span>
@@ -1084,7 +1085,7 @@ It carries only the fields it declares, so a message is a declared
 <a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>    <span class="k">try</span><span class="p">:</span>
 <a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">find</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="mi">20</span><span class="p">))</span>     <span class="c1"># 1</span>
 <a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>    <span class="k">except</span> <span class="n">NotFound</span><span class="p">:</span>
-<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;not found&quot;</span><span class="p">)</span>
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"not found"</span><span class="p">)</span>
 <a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>
 <a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a><span class="n">main</span><span class="p">()</span>
 </code></pre></div>
@@ -1113,7 +1114,7 @@ It carries only the fields it declares, so a message is a declared
 </tr>
 <tr>
 <td>Reading without mutating</td>
-<td>plain parameters (read-only is inferred); slices and <code>StrView</code> for text</td>
+<td>plain parameters (a borrow never copies); slices and <code>StrView</code> for text</td>
 </tr>
 <tr>
 <td>Runtime polymorphism</td>
@@ -1175,7 +1176,7 @@ a script, inspecting the generated C++, and producing a standalone binary.</p>
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      These docs describe <span class="tpy-version">TurboPython 0.7.0</span> (v0.7.0).
+      These docs describe <span class="tpy-version">TurboPython 0.8.0</span> (v0.8.0).
     </div>
   
   

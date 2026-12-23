@@ -149,8 +149,8 @@ against 0.5.0.devN" stamp.
   Functions -> Ownership -> Efficiency, so the reader watches the same object
   cross boundaries.
 - **Weighting:** `readonly` and the *explicit* `@error_return` decorator are
-  mention-only. `readonly` is mostly inferred (non-mutating params become const
-  references automatically). `@error_return(StopIteration)` is auto-added to
+  mention-only. `readonly` is optional, and most code leaves it out.
+  `@error_return(StopIteration)` is auto-added to
   every `__next__`, so iterator authors never type it; the explicit decorator is
   a niche hot-path tool -> a brief pointer on the efficiency page.
 - **Every section links out.** On the map and guide pages, a section that

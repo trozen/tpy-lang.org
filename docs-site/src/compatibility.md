@@ -263,10 +263,9 @@ All non-variadic operations plus `merge` (lazy, stable n-way).
 #### `dataclasses` -- Partial { #dataclasses }
 
 **Works:** field declarations, the generated `__init__`, `frozen` / `order`,
-inheritance, `asdict` / `astuple`, `__post_init__`,
-`field(default_factory=...)`.
+inheritance, `__post_init__`, `field(default_factory=...)`.
 
-**Not yet:** `InitVar`, `replace()`, `fields()`, `kw_only` / `slots`, field
+**Not yet:** `asdict` / `astuple`, `InitVar`, `replace()`, `fields()`, `kw_only` / `slots`, field
 `metadata`.
 
 #### `enum` -- Works { #enum }
@@ -294,8 +293,8 @@ implementation. A set of variants that each carry their own body is written
 with `tpy.dispatch` instead.
 
 **Not yet:** `Generic`, `TypeVar`, `ParamSpec`, `NewType` -- use PEP 695
-syntax (`class C[T]`, `def f[T]`) for generics; bare `Final` (write
-`Final[int]`); `Mapping`, `NamedTuple`, `Generator`.
+syntax (`class C[T]`, `def f[T]`) for generics; `Mapping`, `NamedTuple`,
+`Generator`.
 
 #### `copy` -- Not yet { #copy }
 

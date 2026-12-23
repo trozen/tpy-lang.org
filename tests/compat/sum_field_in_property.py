@@ -1,4 +1,4 @@
-# expect: error readonly[list
+# expect: ok
 from tpy import Own, float64
 
 class Reading:

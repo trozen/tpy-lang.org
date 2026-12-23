@@ -25,7 +25,7 @@ something that will be freed once the call ends.
 
 | TurboPython | C++ | Rust |
 |---|---|---|
-| `T` parameter | `const T&` / `T&` | `&T` / `&mut T` |
+| `T` parameter | `T&` | `&mut T` |
 | `T` return | `T&` | `&T` |
 | `Own[T]` parameter | `T&&` | `T` (moved) |
 | `Own[T]` return | `T` | `T` (moved) |
@@ -75,10 +75,10 @@ still live is allowed, but the compiler warns (`'append' may invalidate
 references`) -- the hazard C++ knows as iterator invalidation, and the one Rust
 prevents outright with `&mut`.
 
-**Const-correctness is inferred.** A parameter a function never mutates is
-passed as `const T&` automatically, so the `readonly[T]` annotation is rarely
-needed. This is C++ const-correctness, or Rust's split between `&` and `&mut`,
-without spelling it out ([Functions](functions.md)).
+**Const-correctness is optional.** `readonly[T]` makes a parameter a
+`const T&`, and `@readonly` makes a method `const`. As in C++, a read-only
+reference reaches only read-only parameters and methods. Most code uses neither
+marker ([Ownership](ownership.md)).
 
 **Arbitrary-precision `int`.** A bare `int` is not a machine word; it is an
 arbitrary-precision integer, the kind C++ and Rust reach for a library to get.

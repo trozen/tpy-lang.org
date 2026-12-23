@@ -162,10 +162,10 @@
       <div class="md-header__source">
         <div class="md-source">
           <div class="md-source__repository">
-            TurboPython 0.7.0
+            TurboPython 0.8.0
             
               <ul class="md-source__facts">
-                <li class="md-source__fact md-source__fact--version">v0.7.0</li>
+                <li class="md-source__fact md-source__fact--version">v0.8.0</li>
               </ul>
             
           </div>
@@ -1030,12 +1030,12 @@ differences surface during development.</p>
 <p>Parameter types and the return type are mandatory. The compiler relies on
 them to check calls and generate typed code:</p>
 <!-- tpy: expect-error="must have type annotation" -->
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">double</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>           <span class="c1"># error: &#39;x&#39; has no type annotation</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">double</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>           <span class="c1"># error: 'x' has no type annotation</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">return</span> <span class="n">x</span> <span class="o">*</span> <span class="mi">2</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">double</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>error: Parameter &#39;x&#39; must have type annotation
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>error: Parameter 'x' must have type annotation
 </code></pre></div>
 <p>Local variables are inferred; annotating them is allowed but rarely needed.
 More on designing signatures: <a href="../functions/">Functions and API boundaries</a>.</p>
@@ -1067,7 +1067,7 @@ arithmetic. The details, including literal inference and conversions:
 <!-- tpy: expect-error="Module 'numpy' not found" -->
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>            <span class="c1"># error: no such module</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>error: Module &#39;numpy&#39; not found
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>error: Module 'numpy' not found
 </code></pre></div>
 <p>TurboPython compiles the program and everything it imports, so a module is
 available only if it compiles as TurboPython. This is by design, not a
@@ -1089,11 +1089,11 @@ attribute that was never declared cannot be added later:</p>
 <!-- tpy: cont expect-error="has no field" -->
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="n">p</span> <span class="o">=</span> <span class="n">Point</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="n">p</span><span class="o">.</span><span class="n">label</span> <span class="o">=</span> <span class="s2">&quot;origin&quot;</span>   <span class="c1"># error: &#39;label&#39; is not a declared field</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="n">p</span><span class="o">.</span><span class="n">label</span> <span class="o">=</span> <span class="s2">"origin"</span>   <span class="c1"># error: 'label' is not a declared field</span>
 <a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
 <a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">main</span><span class="p">()</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>error: Record &#39;Point&#39; has no field &#39;label&#39;
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>error: Record 'Point' has no field 'label'
 </code></pre></div>
 <p>In exchange, objects are fixed-size and field access is a direct load, not a
 dictionary lookup. Classes, collections, and <code>match</code>:
@@ -1106,7 +1106,7 @@ tracks it. Using it as a plain <code>T</code> without a check is flagged:</p>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="k">return</span> <span class="n">p</span><span class="o">.</span><span class="n">x</span>           <span class="c1"># warning: p may be None here</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>warning: Potential None access on optional value; generated code adds
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>runtime null check. Use &#39;if x is not None&#39; or &#39;assert x is not None&#39; to
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>runtime null check. Use 'if x is not None' or 'assert x is not None' to
 <a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>prove safety and remove this warning.
 </code></pre></div>
 <p>The generated code stays safe (a runtime check is inserted), and the warning
@@ -1164,15 +1164,15 @@ the declared type, and the compiler warns on every override that would behave
 differently:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Animal</span><span class="p">:</span>
 <a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">sound</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>        <span class="k">return</span> <span class="s2">&quot;...&quot;</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>        <span class="k">return</span> <span class="s2">"..."</span>
 <a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>
 <a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="k">class</span><span class="w"> </span><span class="nc">Dog</span><span class="p">(</span><span class="n">Animal</span><span class="p">):</span>               <span class="c1"># warning: hides Animal.sound</span>
 <a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">sound</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>        <span class="k">return</span> <span class="s2">&quot;woof&quot;</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>        <span class="k">return</span> <span class="s2">"woof"</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>warning: Method &#39;Dog.sound&#39; hides &#39;Animal.sound&#39; -- any &#39;Animal&#39; reference
-<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>will call &#39;Animal.sound&#39;, not &#39;Dog.sound&#39; (differs from Python&#39;s dynamic
-<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>dispatch); make &#39;Animal&#39; a @dynamic protocol for runtime dispatch
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>warning: Method 'Dog.sound' hides 'Animal.sound' -- any 'Animal' reference
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>will call 'Animal.sound', not 'Dog.sound' (differs from Python's dynamic
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>dispatch); make 'Animal' a @dynamic protocol for runtime dispatch
 </code></pre></div>
 <p>Polymorphism is usually modeled with structural protocols or unions instead;
 <a href="../data-modeling/">Data modeling</a> shows both.</p>
@@ -1198,13 +1198,13 @@ in Python:</p>
 <a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>
 <a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
 <a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>    <span class="n">squares</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span> <span class="o">*</span> <span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">)]</span>
-<a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>    <span class="n">by_name</span> <span class="o">=</span> <span class="p">{</span><span class="sa">f</span><span class="s2">&quot;k</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">:</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)}</span>
-<a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;total=</span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="n">squares</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>     <span class="c1"># total=30</span>
+<a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>    <span class="n">by_name</span> <span class="o">=</span> <span class="p">{</span><span class="sa">f</span><span class="s2">"k</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)}</span>
+<a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"total=</span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="n">squares</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>     <span class="c1"># total=30</span>
 <a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a>    <span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">by_name</span><span class="o">.</span><span class="n">items</span><span class="p">()))</span>
 <a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a>    <span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">evens</span><span class="p">(</span><span class="mi">8</span><span class="p">)))</span>              <span class="c1"># [0, 2, 4, 6]</span>
-<a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a>    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;/tmp/note.txt&quot;</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
-<a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a>        <span class="n">fh</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;ok&quot;</span><span class="p">)</span>
-<a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;file written&quot;</span><span class="p">)</span>
+<a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a>    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"/tmp/note.txt"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh</span><span class="p">:</span>
+<a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a>        <span class="n">fh</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"ok"</span><span class="p">)</span>
+<a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"file written"</span><span class="p">)</span>
 <a id="__codelineno-14-18" name="__codelineno-14-18" href="#__codelineno-14-18"></a>
 <a id="__codelineno-14-19" name="__codelineno-14-19" href="#__codelineno-14-19"></a><span class="n">main</span><span class="p">()</span>
 </code></pre></div>
@@ -1262,7 +1262,7 @@ missing, and <a href="../../compatibility/">Compatibility</a> tracks the gaps.</
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      These docs describe <span class="tpy-version">TurboPython 0.7.0</span> (v0.7.0).
+      These docs describe <span class="tpy-version">TurboPython 0.8.0</span> (v0.8.0).
     </div>
   
   

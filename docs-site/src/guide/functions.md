@@ -28,9 +28,10 @@ class Reading:
 Parameter types are mandatory; the compiler rejects an unannotated parameter.
 A missing return annotation means `-> None`. Default values, keyword
 arguments, and annotated `*args` work as in Python, with one restriction: a
-default is a constant expression (a literal, `None`, a fixed-width constructor
-such as `int32(5)`, an enum member, or a `Final` module constant), and it is
-checked against the parameter's type:
+default is a constant expression (a literal, `None`, an enum member, a `Final`
+module constant, arithmetic on these, or a value-type constructor such as
+`int32(5)` or `timedelta(days=2)`), and it is checked against the parameter's
+type:
 
 <!-- tpy: run -->
 ```python

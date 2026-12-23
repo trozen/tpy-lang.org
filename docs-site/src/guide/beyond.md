@@ -85,7 +85,10 @@ for a parameter, inlined like a C++ template with no allocation or
 indirection. `Callable[[A], R]` is a type-erased callable -- a
 `std::function` -- that can also live in a field, a return, or a container,
 where the concrete function is not known until runtime. A `lambda` infers its
-parameter types from the type the context expects.
+parameter types from the type the context expects. The return type `R` follows
+the rule for a `def` ([Functions](functions.md)): a reference type is returned
+by reference, so a callable that builds a new object is declared
+`Callable[[A], Own[R]]`.
 
 ## Protocols and dynamic dispatch
 

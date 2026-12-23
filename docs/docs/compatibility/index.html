@@ -160,10 +160,10 @@
       <div class="md-header__source">
         <div class="md-source">
           <div class="md-source__repository">
-            TurboPython 0.7.0
+            TurboPython 0.8.0
             
               <ul class="md-source__facts">
-                <li class="md-source__fact md-source__fact--version">v0.7.0</li>
+                <li class="md-source__fact md-source__fact--version">v0.8.0</li>
               </ul>
             
           </div>
@@ -1367,9 +1367,8 @@ buffering).</p>
 <code>key=</code> / <code>reverse=</code> on <code>merge</code>, <code>key=</code> on <code>nsmallest</code> / <code>nlargest</code>.</p>
 <h4 id="dataclasses"><code>dataclasses</code> — Partial<a class="headerlink" href="#dataclasses" title="Permanent link">&para;</a></h4>
 <p><strong>Works:</strong> field declarations, the generated <code>__init__</code>, <code>frozen</code> / <code>order</code>,
-inheritance, <code>asdict</code> / <code>astuple</code>, <code>__post_init__</code>,
-<code>field(default_factory=...)</code>.</p>
-<p><strong>Not yet:</strong> <code>InitVar</code>, <code>replace()</code>, <code>fields()</code>, <code>kw_only</code> / <code>slots</code>, field
+inheritance, <code>__post_init__</code>, <code>field(default_factory=...)</code>.</p>
+<p><strong>Not yet:</strong> <code>asdict</code> / <code>astuple</code>, <code>InitVar</code>, <code>replace()</code>, <code>fields()</code>, <code>kw_only</code> / <code>slots</code>, field
 <code>metadata</code>.</p>
 <h4 id="enum"><code>enum</code> — Works<a class="headerlink" href="#enum" title="Permanent link">&para;</a></h4>
 <p><code>Enum</code> / <code>IntEnum</code>, <code>auto()</code>, <code>.name</code> / <code>.value</code>, <code>==</code> / <code>is</code>, iteration
@@ -1391,8 +1390,8 @@ extraction with <code>cast</code> first.
 implementation. A set of variants that each carry their own body is written
 with <code>tpy.dispatch</code> instead.</p>
 <p><strong>Not yet:</strong> <code>Generic</code>, <code>TypeVar</code>, <code>ParamSpec</code>, <code>NewType</code> — use PEP 695
-syntax (<code>class C[T]</code>, <code>def f[T]</code>) for generics; bare <code>Final</code> (write
-<code>Final[int]</code>); <code>Mapping</code>, <code>NamedTuple</code>, <code>Generator</code>.</p>
+syntax (<code>class C[T]</code>, <code>def f[T]</code>) for generics; <code>Mapping</code>, <code>NamedTuple</code>,
+<code>Generator</code>.</p>
 <h4 id="copy"><code>copy</code> — Not yet<a class="headerlink" href="#copy" title="Permanent link">&para;</a></h4>
 <p>TurboPython has its own <a href="../guide/ownership/"><code>copy()</code></a>.</p>
 <h3 id="files-os-runtime">Files, OS &amp; runtime<a class="headerlink" href="#files-os-runtime" title="Permanent link">&para;</a></h3>
@@ -1672,7 +1671,7 @@ do not import. TurboPython-native libraries live under <code>tplib</code> (for e
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      These docs describe <span class="tpy-version">TurboPython 0.7.0</span> (v0.7.0).
+      These docs describe <span class="tpy-version">TurboPython 0.8.0</span> (v0.8.0).
     </div>
   
   

@@ -1,4 +1,4 @@
-# expect: error Augmented assignment
+# expect: ok
 from tpy import float64
 
 def total(*values: float64) -> float64:

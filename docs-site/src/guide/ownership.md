@@ -360,12 +360,13 @@ Resolving a copy warning, in order of preference:
 ## Advanced: explicit borrows (`readonly[T]`, `Ptr[T]`)
 
 These markers are rarely written. A parameter is already a borrow, never a
-copy. When a function does not mutate a parameter, the compiler sees that and
-treats the borrow as read-only automatically. The explicit forms exist to
-state that intent in the signature.
+copy, and a plain `T` parameter may be mutated. The explicit forms exist to
+state a narrower intent in the signature.
 
 `readonly[T]` declares a parameter the function does not mutate; mutating
-through it is a compile error:
+through it is a compile error. It can be passed on only to other `readonly[T]`
+parameters, and only its [`@readonly` methods](efficiency.md#read-only-methods)
+can be called:
 
 <!-- tpy: cont -->
 ```python

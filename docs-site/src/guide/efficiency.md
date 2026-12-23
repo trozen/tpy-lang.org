@@ -61,8 +61,8 @@ warning.
 
 ## Borrow instead of copying
 
-Passing a reference type never copies: parameters borrow, and non-mutating
-parameters are passed read-only automatically ([Functions](functions.md)). A
+Passing a reference type never copies: parameters borrow
+([Functions](functions.md)). A
 `str` argument is passed as a view as well. Slices of `str` are views, not
 copies, and `StrView` makes the no-copy view part of a signature
 ([Types](types.md)). A plain reference return gives the caller a borrowed
@@ -93,7 +93,7 @@ and `@hotpath` are planned.
 
 !!! warning "Not available yet"
     `@noalloc` (a function must not allocate) and `@hotpath` (code that must
-    stay on the fast path) are accepted but not enforced in 0.7.
+    stay on the fast path) are accepted but not enforced in 0.8.
     [Compatibility](../compatibility.md)
     tracks their status.
 
@@ -143,8 +143,9 @@ main()
 ## Read-only methods
 
 The `@readonly` decorator on a method promises the object is not mutated, and
-the compiler enforces the promise ([Ownership](ownership.md) covers the
-parameter form, `readonly[T]`):
+the compiler enforces the promise. The promise is also what lets the method be
+called on a `readonly[T]` value, the parameter form that
+[Ownership](ownership.md) covers:
 
 ```python
 from tpy import readonly, Own
@@ -205,7 +206,7 @@ The same rewrite makes `raise StopIteration` free, so iterators get
 | Arithmetic | fixed-width types; convert `int` once, at the boundary |
 | A store that warns about a copy | restructure to a move, construct in place, or take `Own[T]` |
 | A copy that is genuinely needed | `copy()` -- the copy is deep |
-| Reading without mutating | plain parameters (read-only is inferred); slices and `StrView` for text |
+| Reading without mutating | plain parameters (a borrow never copies); slices and `StrView` for text |
 | Runtime polymorphism | static protocols or unions; `@dynamic` and `Any` add dispatch cost |
 | A type that must never be copied | `@nocopy` on the class |
 | A method that must not mutate | `@readonly` |

@@ -162,10 +162,10 @@
       <div class="md-header__source">
         <div class="md-source">
           <div class="md-source__repository">
-            TurboPython 0.7.0
+            TurboPython 0.8.0
             
               <ul class="md-source__facts">
-                <li class="md-source__fact md-source__fact--version">v0.7.0</li>
+                <li class="md-source__fact md-source__fact--version">v0.8.0</li>
               </ul>
             
           </div>
@@ -846,8 +846,8 @@ something that will be freed once the call ends.</p>
 <tbody>
 <tr>
 <td><code>T</code> parameter</td>
-<td><code>const T&amp;</code> / <code>T&amp;</code></td>
-<td><code>&amp;T</code> / <code>&amp;mut T</code></td>
+<td><code>T&amp;</code></td>
+<td><code>&amp;mut T</code></td>
 </tr>
 <tr>
 <td><code>T</code> return</td>
@@ -982,10 +982,10 @@ When the source is not used again, the store is a move and nothing is copied
 still live is allowed, but the compiler warns (<code>'append' may invalidate
 references</code>) — the hazard C++ knows as iterator invalidation, and the one Rust
 prevents outright with <code>&amp;mut</code>.</p>
-<p><strong>Const-correctness is inferred.</strong> A parameter a function never mutates is
-passed as <code>const T&amp;</code> automatically, so the <code>readonly[T]</code> annotation is rarely
-needed. This is C++ const-correctness, or Rust's split between <code>&amp;</code> and <code>&amp;mut</code>,
-without spelling it out (<a href="../functions/">Functions</a>).</p>
+<p><strong>Const-correctness is optional.</strong> <code>readonly[T]</code> makes a parameter a
+<code>const T&amp;</code>, and <code>@readonly</code> makes a method <code>const</code>. As in C++, a read-only
+reference reaches only read-only parameters and methods. Most code uses neither
+marker (<a href="../ownership/">Ownership</a>).</p>
 <p><strong>Arbitrary-precision <code>int</code>.</strong> A bare <code>int</code> is not a machine word; it is an
 arbitrary-precision integer, the kind C++ and Rust reach for a library to get.
 A value that fits in 63 bits stays inline in a single word, so ordinary-sized
@@ -1076,7 +1076,7 @@ support.</p>
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      These docs describe <span class="tpy-version">TurboPython 0.7.0</span> (v0.7.0).
+      These docs describe <span class="tpy-version">TurboPython 0.8.0</span> (v0.8.0).
     </div>
   
   
